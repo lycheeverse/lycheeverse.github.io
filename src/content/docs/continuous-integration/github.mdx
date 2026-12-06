@@ -29,6 +29,26 @@ jobs:
           args: ". --verbose"
 ```
 
+## Pull requests with existing broken links
+
+Checking only files changed by a pull request can miss broken links in unchanged
+files. For example, deleting a page or renaming a heading can break a link from a
+page the pull request did not edit. For the same reason, don't add every URL
+found on the base branch to `.lycheeignore`: this can hide a link that worked
+before the pull request.
+
+To catch broken local links, check the whole content tree in the pull request
+checkout. For a Markdown documentation directory named `docs/`, use:
+
+```bash
+lychee --offline --include-fragments docs/
+```
+
+This also reports pre-existing broken local links; it is not a new-failures-only
+check. Keep this check separate from any filtering you use to skip known
+external failures. See [issue #238](https://github.com/lycheeverse/lychee-action/issues/238)
+for the original discussion.
+
 ## Pull request comment
 
 [sticky-pull-request-comment](https://github.com/marocchino/sticky-pull-request-comment)
